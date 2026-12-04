@@ -11,5 +11,5 @@
 3. รันคำสั่ง:
    ```bash
    docker-compose up -d
-   <img width="1918" height="975" alt="image" src="https://github.com/user-attachments/assets/5f2832d5-0781-4026-9fa5-0280fc22414c" />
+<img width="1918" height="975" alt="image" src="https://github.com/user-attachments/assets/5f2832d5-0781-4026-9fa5-0280fc22414c" />
 <img width="1919" height="1032" alt="image" src="https://github.com/user-attachments/assets/acff90f0-522c-4fbb-b655-d45618427fb9" />
