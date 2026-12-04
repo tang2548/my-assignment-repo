@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <title>Server Monitoring System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        .online { color: #28a745; font-weight: bold; }
+        .offline { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🖥️ ระบบตรวจสอบสถานะเซิร์ฟเวอร์ (Server Monitoring System)</h1>
+    <p>อัปเดตอัตโนมัติทุก 5 วินาที</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ชื่อเซิร์ฟเวอร์ (Server Name)</th>
+                <th>Host / IP</th>
+                <th>Port</th>
+                <th>สถานะ (Status)</th>
+                <th>ตรวจสอบล่าสุด</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in servers %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.host }}</td>
+                <td>{{ s.port }}</td>
+                <td class="{{ 'online' if s.status == 'Online' else 'offline' }}">
+                    ● {{ s.status }}
+                </td>
+                <td>{{ s.last_checked }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align:center;">กำลังรอข้อมูลจาก Backend Service...</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
